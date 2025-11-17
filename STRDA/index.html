@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRDA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: #2c2c2c;
+            background: #f8f9fa;
+        }
+
+        /* ===== 헤더 섹션 ===== */
+        header {
+            background: #ffffff;
+            color: #1a1a1a;
+            padding: 120px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 2px solid #e8e8e8;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+            letter-spacing: -1px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        header p {
+            font-size: 1.2em;
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            color: #666;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== 컨테이너 ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 40px;
+            margin: 60px 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        section h2 {
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: #1a1a1a;
+            text-align: center;
+            border-bottom: 2px solid #e8e8e8;
+            padding-bottom: 25px;
+            font-weight: 700;
+        }
+
+        /* ===== 현황 섹션 ===== */
+        .current-situation {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .situation-text h3 {
+            font-size: 1.8em;
+            color: #1a1a1a;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .situation-text ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .situation-text li {
+            padding: 15px 0;
+            padding-left: 35px;
+            position: relative;
+            font-size: 1.05em;
+            color: #555;
+            line-height: 1.9;
+        }
+
+        .situation-text li:before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #333;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .situation-image {
+            width: 100%;
+            height: 350px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1.1em;
+            font-weight: 400;
+            text-align: center;
+            overflow: hidden;
+            border: 1px solid #e8e8e8;
+        }
+
+        .situation-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== 비교 섹션 ===== */
+        .comparison {
+            background: #fafafa;
+            padding: 80px 40px;
+            border-radius: 12px;
+            margin: 60px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: stretch;
+        }
+
+        .comparison-card {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border-left: 4px solid;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .comparison-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+        }
+
+        .comparison-card.earth {
+            border-left-color: #0066cc;
+        }
+
+        .comparison-card.mars {
+            border-left-color: #cc3300;
+        }
+
+        .comparison-card h3 {
+            font-size: 1.7em;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .comparison-card .stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 1em;
+        }
+
+        .comparison-card .stat:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-card .label {
+            font-weight: 500;
+            color: #666;
+        }
+
+        .comparison-card .value {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .comparison-image {
+            width: 100%;
+            height: 300px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1.05em;
+            margin-top: 20px;
+            overflow: hidden;
+            border: 1px solid #e8e8e8;
+        }
+
+        .comparison-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== 문제 분석 섹션 ===== */
+        .problems {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .problem-card {
+            background: white;
+            color: #1a1a1a;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border-top: 3px solid;
+        }
+
+        .problem-card:nth-child(1) {
+            border-top-color: #ff6b6b;
+        }
+
+        .problem-card:nth-child(2) {
+            border-top-color: #0066cc;
+        }
+
+        .problem-card:nth-child(3) {
+            border-top-color: #33cc33;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .problem-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .problem-card p {
+            font-size: 1em;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        /* ===== 기술 솔루션 섹션 ===== */
+        .technologies {
+            margin-top: 60px;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .tech-card {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            border-left: 4px solid #333;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease;
+        }
+
+        .tech-card:hover {
+            transform: translateX(8px);
+        }
+
+        .tech-card h3 {
+            font-size: 1.4em;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .tech-card p {
+            color: #666;
+            font-size: 1em;
+            line-height: 1.8;
+        }
+
+        .tech-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        /* ===== 시뮬레이션 섹션 ===== */
+        .simulation {
+            background: #f5f5f5;
+            color: #1a1a1a;
+        }
+
+        .simulation h2 {
+            color: #1a1a1a;
+            border-bottom-color: #e8e8e8;
+        }
+
+        .simulation-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .simulation-text h3 {
+            font-size: 1.7em;
+            margin-bottom: 25px;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .simulation-text ul {
+            list-style: none;
+        }
+
+        .simulation-text li {
+            padding: 14px 0;
+            padding-left: 35px;
+            position: relative;
+            font-size: 1.05em;
+            color: #555;
+            line-height: 1.9;
+        }
+
+        .simulation-text li:before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: #333;
+            font-size: 0.8em;
+        }
+
+        .simulation-image {
+            width: 100%;
+            height: 400px;
+            background: #e8e8e8;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1.1em;
+            overflow: hidden;
+            border: 1px solid #d8d8d8;
+        }
+
+        .simulation-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== 팀 정보 섹션 ===== */
+        .team-section {
+            background: white;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 35px;
+            background: #fafafa;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .team-member:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .team-member h3 {
+            font-size: 1.3em;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .team-member .role {
+            color: #0066cc;
+            font-weight: 600;
+            font-size: 1em;
+            margin-bottom: 12px;
+        }
+
+        .team-member p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.7;
+        }
+
+        /* ===== 푸터 ===== */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 80px;
+            border-top: 1px solid #333;
+        }
+
+        footer p {
+            font-size: 1em;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        footer .footer-note {
+            font-size: 0.9em;
+            color: #999;
+            margin-top: 25px;
+            line-height: 1.7;
+        }
+
+        /* ===== 반응형 디자인 ===== */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            section {
+                padding: 40px 20px;
+            }
+
+            .current-situation,
+            .comparison-grid,
+            .simulation-content,
+            .tech-grid,
+            .team-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .problems {
+                grid-template-columns: 1fr;
+            }
+
+            section h2 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== 헤더 ===== -->
+    <header>
+        <h1>🏜️ 사하라 → 화성 실험 도시 🚀</h1>
+        <p>죽은 땅에서 생명의 땅으로 | 화성 기술로 지구를 살리다</p>
+    </header>
+
+    <div class="container">
+        <!-- ===== 현황 섹션 ===== -->
+        <section>
+            <h2>📍 사하라의 현실</h2>
+            <div class="current-situation">
+                <div class="situation-text">
+                    <h3>극심한 환경 위기</h3>
+                    <ul>
+                        <li><strong>토양 황폐화:</strong> 매년 수백만 헥타르의 비옥한 토지가 사막화</li>
+                        <li><strong>물 부족:</strong> 약 3억 명이 물 부족으로 고통 (일일 식수 부족)</li>
+                        <li><strong>극한 기후:</strong> 평균 기온 30℃ 이상, 강수량 100mm 미만</li>
+                        <li><strong>식량 불안정:</strong> 매년 기후변화로 인한 기근 위험</li>
+                        <li><strong>빈곤:</strong> 인구의 40% 이상이 절대빈곤 상태</li>
+                        <li><strong>에너지 부족:</strong> 재생에너지 개발 미미, 화석연료 의존</li>
+                    </ul>
+                </div>
+                <div class="situation-image">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80" alt="사하라 현황">
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 비교 섹션 ===== -->
+        <section class="comparison">
+            <h2>🌍 vs 🔴 지구와 화성 비교</h2>
+            <div class="comparison-grid">
+                <div class="comparison-card earth">
+                    <h3>지구 (사하라)</h3>
+                    <div class="stat">
+                        <span class="label">평균 기온:</span>
+                        <span class="value">30℃ 이상</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">강수량:</span>
+                        <span class="value">100mm 미만</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">산소:</span>
+                        <span class="value">21%</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">대기압:</span>
+                        <span class="value">101kPa</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">물 보유:</span>
+                        <span class="value">지하수 부족</span>
+                    </div>
+                    <div class="comparison-image">
+                        <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=800&q=80" alt="지구">
+                    </div>
+                </div>
+
+                <div class="comparison-card mars">
+                    <h3>화성 (화성)</h3>
+                    <div class="stat">
+                        <span class="label">평균 기온:</span>
+                        <span class="value">-60℃</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">강수량:</span>
+                        <span class="value">거의 없음</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">산소:</span>
+                        <span class="value">0.13%</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">대기압:</span>
+                        <span class="value">0.6kPa</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">물 보유:</span>
+                        <span class="value">얼음만 존재</span>
+                    </div>
+                    <div class="comparison-image">
+                        <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800&q=80" alt="화성">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 문제 분석 섹션 ===== -->
+        <section>
+            <h2>⚠️ 사하라의 핵심 문제</h2>
+            <div class="problems">
+                <div class="problem-card">
+                    <h3>🌡️ 환경적 문제</h3>
+                    <p>극한의 기후, 토양 황폐화, 물 부족이 극심해져 생명 유지 불가능한 상태로 변해가고 있음</p>
+                </div>
+                <div class="problem-card">
+                    <h3>👥 윤리적 문제</h3>
+                    <p>기후변화의 가장 큰 피해자인 아프리카 주민들이 선진국의 불공정한 정책으로 고통받고 있음</p>
+                </div>
+                <div class="problem-card">
+                    <h3>🤝 사회적 문제</h3>
+                    <p>국제협력 부족, 자원 경쟁, 분쟁으로 인해 통합적 해결책 마련이 어려움</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 기술 솔루션 섹션 ===== -->
+        <section class="technologies">
+            <h2>🚀 필요한 화성 기술 솔루션</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">💧</div>
+                    <h3>담수화 기술 (MOXIE 응용)</h3>
+                    <p>화성의 CO₂에서 산소를 추출하는 기술처럼, 사하라의 지하수와 해수를 정수화하여 식수 확보. 현지에서 물을 생산하는 자급 시스템 구축.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">☀️</div>
+                    <h3>태양광 재생에너지</h3>
+                    <p>화성 태양돛 기술 응용으로 사하라의 풍부한 태양에너지를 극대화. 독립적인 에너지 시스템 확보로 담수화 및 도시 운영 가능.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🌾</div>
+                    <h3>사막 친화 농업</h3>
+                    <p>화성 폐쇄형 생명유지시스템 기술로 사막에서 작물 재배 가능. 극한 환경에서 식량 생산하는 수직농업, 온실 기술 도입.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🏗️</div>
+                    <h3>토양 복원 기술</h3>
+                    <p>화성 토양 개선 연구 기술을 지구에 적용. 미생물 기술과 바이오차를 이용한 황폐화된 토양 복원으로 생태계 회복.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 시뮬레이션 섹션 ===== -->
+        <section class="simulation">
+            <h2>🏛️ 사하라 실험 도시 설계 시뮬레이션</h2>
+            <div class="simulation-content">
+                <div class="simulation-text">
+                    <h3>화성 도시 설계자의 역할</h3>
+                    <ul>
+                        <li><strong>에너지 시스템:</strong> 태양광 발전소 + 재생에너지 저장 시설</li>
+                        <li><strong>물 시스템:</strong> 담수화 플랜트 + 지하수 채취 + 물 순환 시스템</li>
+                        <li><strong>도시 설계:</strong> 폐쇄형 생명유지시스템 적용한 스마트 시티</li>
+                        <li><strong>지원 자원:</strong> 예산 확보, 태양광 가능용량 계산, 지하수/해수 확인</li>
+                        <li><strong>비전:</strong> 죽은 땅을 생명력 있는 도시로 변환</li>
+                    </ul>
+                </div>
+                <div class="simulation-image">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80" alt="시뮬레이션">
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 팀 정보 섹션 ===== -->
+        <section class="team-section">
+            <h2>👥 프로젝트 팀</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <h3>미디어 - 구현정</h3>
+                    <div class="role">시각화 담당</div>
+                    <p>사하라의 현실을 영상과 이미지로 표현하여 문제의 심각성을 시각화</p>
+                </div>
+                <div class="team-member">
+                    <h3>물리 - 김하은</h3>
+                    <div class="role">기술 원리 설명</div>
+                    <p>화성 기술의 물리 원리를 분석하고 지구 적용 가능성 검증</p>
+                </div>
+                <div class="team-member">
+                    <h3>국어 - 장예진</h3>
+                    <div class="role">스토리텔링</div>
+                    <p>프로젝트의 의미와 메시지를 명확하게 전달하는 내러티브 구성</p>
+                </div>
+                <div class="team-member">
+                    <h3>IT - 이보람</h3>
+                    <div class="role">통합 구현</div>
+                    <p>로봇 프로그래밍, 웹사이트 구축으로 전체 프로젝트 통합 구현</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== 푸터 ===== -->
+    <footer>
+        <p>🌍 사하라 → 화성 실험 도시 프로젝트</p>
+        <p>화성 기술로 지구의 미래를 설계한다</p>
+        <div class="footer-note">
+            <p>데이터 출처: UN SDG, NASA, 세계은행 등</p>
+            <p>2025 | CNSA 11 STRDA</p>
+        </div>
+    </footer>
+</body>
+</html>
